@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* 1. Enable Tailwind v4 Dark Mode Selector Utility */
+@utility dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}
+
+/* 2. Standard Global Light Mode Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* 3. Manual Overrides Activated by .dark Class Configuration */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+/* 4. Automated User System OS Theme Matching Layout Layer */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* 5. Tailwind v4 Theme Property Bindings Wrapper Mapping */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* 6. Document Base Content Reset Blocks Layout Target */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+html, body, section, div, nav, footer, button {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
